@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Catch · Boss直聘职位抓取</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">JC</span>
+    <b>Job Catch</b>
+    <span class="sub">Boss直聘职位抓取 · 表格展示 · PDF 导出</span>
+  </div>
+  <div class="actions">
+    <button id="btn-pdf" class="btn light">导出 PDF</button>
+    <button id="btn-csv" class="btn light">导出 CSV</button>
+    <button id="btn-clear" class="btn light danger">清空数据</button>
+  </div>
+</header>
+
+<main>
+  <section class="panel fetch">
+    <div class="field">
+      <label>职位关键词</label>
+      <input id="f-keyword" placeholder="如: Python / 产品经理 / 前端">
+    </div>
+    <div class="field">
+      <label>城市(可选内置城市或城市代码)</label>
+      <input id="f-city" list="city-list" value="全国">
+      <datalist id="city-list">{% for c in cities %}<option value="{{ c }}">{% endfor %}</datalist>
+    </div>
+    <div class="field small">
+      <label>页数(每页约30条)</label>
+      <input id="f-pages" type="number" min="1" max="10" value="3">
+    </div>
+    <button id="btn-scrape" class="btn primary big">开始抓取</button>
+    <button id="btn-stop" class="btn light big" hidden>停止</button>
+  </section>
+  <p id="scrape-status" class="status" hidden></p>
+
+  <section class="panel toolbar">
+    <input id="search" placeholder="筛选当前结果(职位 / 公司 / 技能 / 地区 / 关键词)…">
+    <div class="stats" id="stats">加载中…</div>
+  </section>
+
+  <section class="panel table-wrap">
+    <table id="tbl">
+      <thead><tr>
+        <th data-k="job">职位名称</th>
+        <th data-k="salary" data-num="1">薪资</th>
+        <th data-k="area">地区</th>
+        <th data-k="exp">经验</th>
+        <th data-k="edu">学历</th>
+        <th data-k="skills">技能标签</th>
+        <th data-k="company">公司</th>
+        <th data-k="industry">行业</th>
+        <th data-k="hr">招聘者</th>
+        <th data-k="fetched_at">抓取时间</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    <div id="empty" class="empty" hidden>
+      暂无数据 — 在上方输入关键词点击「开始抓取」,<br>
+      或先运行命令行抓取: <code>python catch.py 关键词 城市 页数</code>
+    </div>
+  </section>
+
+  <footer class="foot">
+    数据仅保存在本地 <code>data/jobs.json</code> · 首次抓取会在浏览器窗口中要求扫码登录/安全验证,
+    登录一次后复用 · 仅供个人求职参考, 请遵守网站条款、控制抓取频率
+  </footer>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

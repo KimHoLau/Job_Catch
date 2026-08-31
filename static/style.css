@@ -1,0 +1,105 @@
+:root {
+  --blue: #2f54eb;
+  --blue-dark: #1d39c4;
+  --orange: #ff6a00;
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --line: #e4e9f2;
+  --text: #24292f;
+  --dim: #8a93a6;
+  --red: #e5484d;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.6 "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+}
+
+/* 顶栏 */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 13px 28px; color: #fff;
+  background: linear-gradient(90deg, var(--blue-dark), var(--blue));
+}
+.brand { display: flex; align-items: baseline; gap: 10px; }
+.logo {
+  display: inline-block; padding: 1px 8px; border-radius: 6px;
+  background: rgba(255, 255, 255, .18); font-weight: 700;
+}
+.brand .sub { font-size: 12px; opacity: .85; }
+.actions { display: flex; gap: 10px; }
+
+main { max-width: 1320px; margin: 0 auto; padding: 20px 24px 40px; }
+
+.panel {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 10px; padding: 14px 18px;
+}
+
+/* 抓取面板 */
+.fetch { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label { font-size: 12px; color: var(--dim); }
+.field input, .field select {
+  height: 34px; padding: 0 10px; min-width: 220px;
+  border: 1px solid var(--line); border-radius: 6px; font: inherit; background: #fff;
+}
+.field.small input { min-width: 90px; }
+
+.btn {
+  height: 34px; padding: 0 16px; border-radius: 6px;
+  border: 1px solid var(--line); background: #fff; color: var(--text);
+  font: inherit; cursor: pointer;
+}
+.btn:hover { border-color: var(--blue); color: var(--blue); }
+.btn.light { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .35); color: #fff; }
+.btn.light:hover { background: rgba(255, 255, 255, .25); color: #fff; }
+.btn.light.danger:hover { border-color: #ffb4b6; background: rgba(229, 72, 77, .55); }
+.btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn.primary:hover { background: var(--blue-dark); }
+.btn.primary.big { height: 38px; padding: 0 24px; font-weight: 600; }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+
+.status {
+  margin: 12px 2px 0; font-size: 13px;
+  color: var(--blue-dark); background: #eef3ff;
+  border: 1px solid #d8e3ff; border-radius: 6px; padding: 8px 12px;
+}
+.status.err { color: #c0392b; background: #fdf0ef; border-color: #f5c6c4; }
+
+/* 工具条 */
+.toolbar { margin-top: 14px; display: flex; align-items: center; gap: 14px; }
+.toolbar input {
+  flex: 1; height: 34px; padding: 0 12px;
+  border: 1px solid var(--line); border-radius: 6px; font: inherit;
+}
+.toolbar input:focus { outline: none; border-color: var(--blue); }
+.stats { color: var(--dim); font-size: 13px; white-space: nowrap; }
+
+/* 表格 */
+.table-wrap { margin-top: 14px; padding: 0; overflow: auto; max-height: 68vh; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead th {
+  position: sticky; top: 0; z-index: 1;
+  background: #f7f9fd; color: #5b6472; text-align: left; font-weight: 600;
+  padding: 10px 12px; border-bottom: 1px solid var(--line);
+  cursor: pointer; user-select: none; white-space: nowrap;
+}
+thead th.sorted::after { content: " ▾"; color: var(--blue); }
+tbody td { padding: 9px 12px; border-bottom: 1px solid #eef1f7; vertical-align: top; }
+tbody tr:hover { background: #f7faff; }
+td a { color: var(--blue); text-decoration: none; }
+td a:hover { text-decoration: underline; }
+td.salary { color: var(--orange); font-weight: 600; white-space: nowrap; }
+.pill {
+  display: inline-block; margin: 1px 4px 1px 0; padding: 1px 8px;
+  background: #eef3ff; color: #3a5ccc; border-radius: 10px; font-size: 12px;
+}
+.dim { color: var(--dim); font-size: 12px; }
+.empty { padding: 48px 0; text-align: center; color: var(--dim); }
+.empty code { background: #f1f3f9; padding: 2px 6px; border-radius: 4px; }
+
+.foot { margin-top: 18px; text-align: center; color: var(--dim); font-size: 12px; }
+.foot code { background: #eceff7; padding: 1px 6px; border-radius: 4px; }
