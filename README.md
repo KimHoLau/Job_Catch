@@ -1,4 +1,5 @@
 # Job Catch · Boss直聘职位抓取小工具
+![image](https://github.com/KimHoLau/Job_Catch/blob/main/preview.png)
 
 抓取 Boss直聘(zhipin.com)发布的招聘信息, 以网页表格展示, 一键导出 PDF / CSV。
 数据仅保存在本地 `data/jobs.json`, 不上传任何服务器。
